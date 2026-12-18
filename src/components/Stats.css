@@ -1,0 +1,135 @@
+.stats-section {
+  padding: 25px 0 80px;
+}
+
+.stats-container {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 35px rgba(17, 24, 39, 0.06);
+
+  overflow: hidden;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 28px 30px;
+
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 25%;
+
+  width: 1px;
+  height: 50%;
+
+  background: #eeeeee;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: #f5f3ff;
+  color: #6d28d9;
+
+  font-size: 22px;
+}
+
+.stat-content h3 {
+  font-size: 25px;
+  line-height: 1.2;
+
+  color: #111827;
+}
+
+.stat-content p {
+  margin-top: 5px;
+
+  font-size: 13px;
+  color: #6b7280;
+}
+
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .stat-item:nth-child(1),
+  .stat-item:nth-child(2) {
+    border-bottom: 1px solid #eeeeee;
+  }
+}
+
+@media (max-width: 550px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-item {
+    padding: 22px;
+  }
+
+  .stat-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .stat-item:not(:last-child) {
+    border-bottom: 1px solid #eeeeee;
+  }
+}
+
+body.dark-theme .stats-container {
+  background: #111118;
+  border-color: #24242e;
+  box-shadow: none;
+}
+
+body.dark-theme .stat-item:not(:last-child)::after {
+  background: #2a2a35;
+}
+
+body.dark-theme .stat-item {
+  border-color: #2a2a35;
+}
+
+body.dark-theme .stat-icon {
+  background: #211a35;
+  color: #a78bfa;
+}
+
+body.dark-theme .stat-content h3 {
+  color: #f9fafb;
+}
+
+body.dark-theme .stat-content p {
+  color: #9ca3af;
+}

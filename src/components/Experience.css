@@ -1,0 +1,330 @@
+.experience {
+  background: #fafafa;
+}
+
+.experience-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 70px;
+}
+
+.timeline-heading {
+  margin-bottom: 28px;
+
+  font-size: 20px;
+  color: #111827;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+
+  display: flex;
+
+  gap: 18px;
+
+  padding-bottom: 35px;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: "";
+
+  position: absolute;
+
+  left: 21px;
+  top: 48px;
+  bottom: 0;
+
+  width: 1px;
+
+  background: #ddd6fe;
+}
+
+.timeline-icon {
+  position: relative;
+  z-index: 2;
+
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #f5f3ff;
+  color: #6d28d9;
+
+  border: 1px solid #ddd6fe;
+}
+
+.timeline-content {
+  flex: 1;
+
+  padding: 2px 0;
+}
+
+.timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 8px;
+}
+
+.timeline-type {
+  font-size: 11px;
+
+  color: #6d28d9;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.timeline-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+.timeline-content h4 {
+  font-size: 18px;
+
+  color: #111827;
+
+  line-height: 1.4;
+}
+
+.timeline-content h5 {
+  margin-top: 4px;
+
+  color: #6d28d9;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.timeline-content p {
+  margin-top: 11px;
+
+  color: #6b7280;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 14px;
+}
+
+.timeline-tags span {
+  padding: 5px 8px;
+
+  background: white;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 5px;
+
+  color: #6b7280;
+
+  font-size: 10px;
+}
+
+.achievements {
+  margin-top: 45px;
+
+  padding-top: 45px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.achievements-header h3 {
+  margin-top: 8px;
+
+  font-size: 28px;
+
+  color: #111827;
+
+  letter-spacing: -0.8px;
+}
+
+.achievement-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+
+  margin-top: 25px;
+}
+
+.achievement-card {
+  display: flex;
+
+  gap: 14px;
+
+  padding: 22px;
+
+  background: white;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 12px;
+
+  transition: 0.25s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #ddd6fe;
+
+  box-shadow:
+    0 12px 30px rgba(17, 24, 39, 0.07);
+}
+
+.achievement-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: #f5f3ff;
+
+  color: #6d28d9;
+}
+
+.achievement-card h4 {
+  color: #111827;
+
+  font-size: 15px;
+}
+
+.achievement-card p {
+  margin-top: 7px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .timeline-top {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  .timeline-item {
+    gap: 12px;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    left: 20px;
+  }
+}
+
+body.dark-theme .experience {
+  background: #0f0f14;
+}
+
+body.dark-theme .timeline-heading {
+  color: #f9fafb;
+}
+
+body.dark-theme .timeline-item:not(:last-child)::before {
+  background: #4c3b70;
+}
+
+body.dark-theme .timeline-icon {
+  background: #211a35;
+  border-color: #4c3b70;
+  color: #a78bfa;
+}
+
+body.dark-theme .timeline-content h4 {
+  color: #f9fafb;
+}
+
+body.dark-theme .timeline-content p {
+  color: #9ca3af;
+}
+
+body.dark-theme .timeline-tags span {
+  background: #111118;
+  border-color: #2a2a35;
+  color: #9ca3af;
+}
+
+body.dark-theme .achievements {
+  border-color: #24242e;
+}
+
+body.dark-theme .achievements-header h3 {
+  color: #f9fafb;
+}
+
+body.dark-theme .achievement-card {
+  background: #111118;
+  border-color: #24242e;
+}
+
+body.dark-theme .achievement-card h4 {
+  color: #f9fafb;
+}
+
+body.dark-theme .achievement-card p {
+  color: #9ca3af;
+}
+
+body.dark-theme .achievement-icon {
+  background: #211a35;
+  color: #a78bfa;
+}

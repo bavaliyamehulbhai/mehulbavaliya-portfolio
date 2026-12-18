@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #ffffff;
+  color: #111827;
+
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: #374151;
+}
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Typography Utilities */
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #7c3aed, #ec4899, #8b5cf6, #3b82f6);
+  background-size: 300% 300%;
+  animation: gradient-pan 8s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ambient Glows */
+@keyframes float-primary {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(5vw, 5vh) scale(1.1);
+  }
+  66% {
+    transform: translate(-5vw, 10vh) scale(0.9);
+  }
+}
+
+@keyframes float-secondary {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-10vw, -5vh) scale(1.2);
+  }
+  66% {
+    transform: translate(5vw, -10vh) scale(0.8);
+  }
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.15;
+  transition: opacity 0.5s ease;
+}
+
+.bg-glow-primary {
+  width: 50vw;
+  height: 50vw;
+  top: -10vw;
+  left: -20vw;
+  background: #7c3aed;
+  animation: float-primary 15s ease-in-out infinite;
+}
+
+.bg-glow-secondary {
+  width: 40vw;
+  height: 40vw;
+  bottom: -10vw;
+  right: -10vw;
+  background: #ec4899;
+  animation: float-secondary 18s ease-in-out infinite;
+}
+
+/* Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+body.dark-theme .bg-glow {
+  opacity: 0.25;
+}
+
+body.dark-theme .noise-overlay {
+  opacity: 0.05;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #6d28d9;
+  color: white;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.leetcode-icon {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 5px;
+
+  background: #111827;
+  color: white;
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+body.dark-theme {
+  background: #0b0b0f;
+  color: #f9fafb;
+}
+
+body.dark-theme .section-title {
+  color: #f9fafb;
+}
+
+body.dark-theme .section-description {
+  color: #9ca3af;
+}
+
+body.dark-theme .section-label {
+  color: #a78bfa;
+}
+
+body,
+.navbar,
+.project-card,
+.skill-card,
+.stat-item,
+.about-experience-card,
+.achievement-card,
+.theme-btn,
+.secondary-btn {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
